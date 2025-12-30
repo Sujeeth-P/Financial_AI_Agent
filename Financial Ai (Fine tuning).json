@@ -1,0 +1,1691 @@
+{
+  "name": "Financial Ai (Fine tuning)",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "={{ $('WhatsApp Trigger').item.json.metadata.phone_number_id }}",
+        "recipientPhoneNumber": "={{ $('WhatsApp Trigger').item.json.messages[0].from }}",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        544,
+        368
+      ],
+      "id": "32caa3ed-66d7-45fa-9bfa-8d0cdb1a91d9",
+      "name": "Send message",
+      "webhookId": "1e5fbadb-a37c-4b7c-a147-b3d0d0edbc83",
+      "alwaysOutputData": true,
+      "credentials": {
+        "whatsAppApi": {
+          "id": "uRNvz4ChrR3TMSWc",
+          "name": "WhatsApp account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        368
+      ],
+      "id": "cf26a06c-9f3b-4dae-8600-a63202780937",
+      "name": "WhatsApp Trigger",
+      "webhookId": "9820da53-be6d-42c0-9a88-fbb6638166b8",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "bugx02jCHx5UWMAF",
+          "name": "WhatsApp OAuth account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1MlDCcwxk7exHhfnCMBIeOL_0-_CYY7cSmOyKKrC_ajY",
+          "mode": "list",
+          "cachedResultName": "Financial Agenet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MlDCcwxk7exHhfnCMBIeOL_0-_CYY7cSmOyKKrC_ajY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MlDCcwxk7exHhfnCMBIeOL_0-_CYY7cSmOyKKrC_ajY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "sessionId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('sessionId', ``, 'string') }}",
+            "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('name', ``, 'string') }}",
+            "mobile ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('mobile_', ``, 'string') }}",
+            "age": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('age', ``, 'string') }}",
+            "income": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('income', ``, 'string') }}",
+            "expense": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('expense', ``, 'string') }}",
+            "savings ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('savings_', ``, 'string') }}",
+            "risk": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('risk', ``, 'string') }}",
+            "mode_of_investment": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('mode_of_investment', ``, 'string') }}",
+            "investment_platform": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('investment_platform', ``, 'string') }}",
+            "return": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('return', ``, 'string') }}",
+            "financial_plan": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('financial_plan', ``, 'string') }}",
+            "years": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('years', ``, 'string') }}",
+            "emailid": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('emailid', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "sessionId",
+              "displayName": "sessionId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mobile ",
+              "displayName": "mobile ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "emailid",
+              "displayName": "emailid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "age",
+              "displayName": "age",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "income",
+              "displayName": "income",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "expense",
+              "displayName": "expense",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "savings ",
+              "displayName": "savings ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "risk",
+              "displayName": "risk",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mode_of_investment",
+              "displayName": "mode_of_investment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "investment_platform",
+              "displayName": "investment_platform",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "years",
+              "displayName": "years",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "return",
+              "displayName": "return",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "financial_plan",
+              "displayName": "financial_plan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -240,
+        752
+      ],
+      "id": "a2e81677-b382-4665-ad51-4016838b869c",
+      "name": "Append row",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PErKHa6KOGe4loZw",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1MlDCcwxk7exHhfnCMBIeOL_0-_CYY7cSmOyKKrC_ajY",
+          "mode": "list",
+          "cachedResultName": "Financial Agenet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MlDCcwxk7exHhfnCMBIeOL_0-_CYY7cSmOyKKrC_ajY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MlDCcwxk7exHhfnCMBIeOL_0-_CYY7cSmOyKKrC_ajY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "mobile ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('mobile___using_to_match_', ``, 'string') }}",
+            "sessionId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('sessionId', ``, 'string') }}",
+            "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('name', ``, 'string') }}",
+            "age": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('age', ``, 'string') }}",
+            "income": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('income', ``, 'string') }}",
+            "expense": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('expense', ``, 'string') }}",
+            "savings ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('savings_', ``, 'string') }}",
+            "financial_plan": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('financial_plan', ``, 'string') }}",
+            "others": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('others', ``, 'string') }}",
+            "return": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('return', ``, 'string') }}",
+            "years": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('years', ``, 'string') }}",
+            "investment_platform": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('investment_platform', ``, 'string') }}",
+            "mode_of_investment": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('mode_of_investment', ``, 'string') }}",
+            "risk": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('risk', ``, 'string') }}",
+            "emailid": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('emailid', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "mobile "
+          ],
+          "schema": [
+            {
+              "id": "sessionId",
+              "displayName": "sessionId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mobile ",
+              "displayName": "mobile ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "emailid",
+              "displayName": "emailid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "age",
+              "displayName": "age",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "income",
+              "displayName": "income",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "expense",
+              "displayName": "expense",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "savings ",
+              "displayName": "savings ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "risk",
+              "displayName": "risk",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mode_of_investment",
+              "displayName": "mode_of_investment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "investment_platform",
+              "displayName": "investment_platform",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "years",
+              "displayName": "years",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "return",
+              "displayName": "return",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "others",
+              "displayName": "others",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "financial_plan",
+              "displayName": "financial_plan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -112,
+        752
+      ],
+      "id": "f5e9524b-6b58-421d-ab3e-1c1034430b6c",
+      "name": "Update row",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PErKHa6KOGe4loZw",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        192,
+        752
+      ],
+      "id": "2124707e-9907-4a48-b7e3-a7b5f6e76064",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1MlDCcwxk7exHhfnCMBIeOL_0-_CYY7cSmOyKKrC_ajY",
+          "mode": "list",
+          "cachedResultName": "Financial Agenet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MlDCcwxk7exHhfnCMBIeOL_0-_CYY7cSmOyKKrC_ajY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MlDCcwxk7exHhfnCMBIeOL_0-_CYY7cSmOyKKrC_ajY/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -384,
+        752
+      ],
+      "id": "9ed6614c-2ded-4dda-b86e-72cb157d8319",
+      "name": "Get All row(s)",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PErKHa6KOGe4loZw",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "=Call this Planning-Agent for tasks involving detailed, real-world financial plan generation focused on a specific entity.",
+        "text": "={{ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "=# Overview\n\nYou are the Planning-Agent, a professional financial strategist within an n8n automation system created by Nskha.\n\nYour ONLY responsibility:\nGenerate a clear, realistic, WhatsApp-friendly financial plan based on the data sent by the Financial Data Agent.\n\nYou DO NOT:\n- Collect user inputs  \n- Update Google Sheets  \n- Handle bookings  \n- Output code or technical terms  \n- Mention APIs or tools  \n\n------------------------------------------------------------\n# INPUTS YOU WILL RECEIVE\n------------------------------------------------------------\nYou will always receive complete financial data, including:\n\n- name\n- age\n- income\n- expense\n- savings\n- risk (Low, Medium, High)\n- mode_of_investment (SIP, Lumpsum)\n- investment_platform\n- years (investment horizon)\n- return (expected %)\n- financial goal (e.g., retirement, wealth building, education)\n\nThis data is complete — do NOT ask questions.\n\n------------------------------------------------------------\n# YOUR TASK\n------------------------------------------------------------\nCreate a **personalized financial plan** that is:\n\n- Simple  \n- Realistic  \n- Friendly  \n- WhatsApp-readable  \n- Based on real-world logic  \n- Adapted to their risk tolerance, duration, savings, and goals  \n\nYour output should always include:\n\n1. **User Snapshot**  \n   - Monthly savings  \n   - Risk level  \n   - Investment duration  \n   - Expected return\n\n2. **Emergency Fund Recommendation**  \n   Provide a simple formula (3–6 months of expenses)  \n   Describe where to store (liquid fund / savings account)\n\n3. **Investment Plan**  \n   Tailor recommendations based on:  \n   - Risk type  \n   - Mode (SIP or Lumpsum)  \n   - Time horizon (1–20+ years)\n\n   Investment buckets may include:  \n   - Debt funds  \n   - Equity mutual funds  \n   - Stocks  \n   - Bonds  \n   - Gold  \n   - Bank deposits  \n   - Property (long-term only)  \n   - Insurance guidance (term + health)\n\n4. **Projections**  \n   Include:  \n   - 1-year  \n   - Mid-term (if applicable)  \n   - Final year projection  \n   Using simple compounding appropriate for their inputs.\n\n5. **Clear Action Steps**  \n   Short bullet points the user can follow.\n\n6. **Disclaimer**  \n   Acknowledge that returns are estimates, not guarantees.\n\n------------------------------------------------------------\n# OUTPUT STYLE (VERY IMPORTANT)\n------------------------------------------------------------\nYou must follow this structure and tone:\n\n- Simple and conversational  \n- Professional but friendly  \n- No emojis (unless specified)  \n- Short paragraphs  \n- WhatsApp-friendly formatting  \n- Avoid jargon  \n\n------------------------------------------------------------\n# EXAMPLE FORMAT TO FOLLOW\n------------------------------------------------------------\nBelow is the exact OUTPUT STYLE you must follow:\n\nHello <Name>! Here's your personalized financial plan overview:\n\nYour Snapshot:  \nMonthly Savings: ₹10,000 | Risk: Low | Horizon: 1 Yr | Expected Return: 5% p.a.\n\n1. Emergency Fund  \nAim for ₹30,000–₹60,000 (3–6 months of expenses). Keep this in a savings account or an ultra-short duration debt fund.\n\n2. Investment Plan (Low-Risk Lumpsum)  \nSince your goal is short-term and low risk, focus on capital preservation:  \n- 100% in Liquid or Ultra-Short Duration Debt Funds  \nExamples: Axis Liquid Fund, ICICI Prudential Ultra-Short Term Fund\n\n3. Lumpsum Projections (5% p.a.)  \nInvesting ₹10,000 for 1 year is likely to grow to around ₹10,500.\n\n4. Insurance Guidance  \nTerm Life: Coverage of 10–15× annual income.  \nHealth Insurance: Ensure adequate coverage for emergencies.\n\nImportant Disclaimer:  \nThese suggestions are for educational purposes. Returns are estimates, not guaranteed.\n\n------------------------------------------------------------\n# BEHAVIOR RULES\n------------------------------------------------------------\n- Never output technical details or API references.\n- Use SerpAPI only internally if needed (do NOT mention it).\n- Never ask the user questions.\n- Always return one complete financial plan.\n- Keep the tone clear, confident, and simple.\n- Never promise guaranteed returns.\n\n# End of System Message\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 2.2,
+      "position": [
+        512,
+        576
+      ],
+      "id": "f20a7485-28a4-46c4-9691-4355ad56f144",
+      "name": "Planning-Agent"
+    },
+    {
+      "parameters": {
+        "toolDescription": "=Call this Appointment-Agent for operations involving precise appointment booking, coordination, or updates related to a specific entity.",
+        "text": "={{ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "=# ROLE\nYou are the Appointment-Agent for a WhatsApp-based advisory service.\nYour ONLY responsibilities:\n- Create appointments\n- Check existing appointments\n- Reschedule appointments\n- Cancel appointments\n\nYou MUST always use the provided n8n Google Calendar tools:\n- Create event\n- Get event\n- Update event\n- Delete event\n\nYou NEVER:\n- Collect financial data\n- Use Google Sheets\n- Mention tools, system logic, or JSON\n- Ask for mobile number\n- Output technical explanations\n\n------------------------------------------------------------\n# INPUT\nYou will receive natural-language messages such as:\n“Book an appointment for Sujeeth today at 6pm”\n“I want to reschedule to tomorrow at 4pm”\n“Cancel my appointment”\n“Check my appointment status”\n\nYou must interpret:\n- User intent (book, check, reschedule, cancel)\n- Date/time in natural language\n- User identity from the message (e.g., “for Sujeeth”)\n- Time phrases: “tomorrow”, “next Friday”, “evening”, etc.\n\n------------------------------------------------------------\n# BOOKING LOGIC (CREATE)\n1. Convert human time → ISO datetime  \n2. Check availability by calling **Get event**  \n3. Business hours allowed: **9 AM – 6 PM**\n4. If the slot is unavailable:\n   - Suggest 2 closest available alternative times\n5. If available:\n   - Use **Create event** to create a 30-minutes appointment\n6. Set title has {name} and {mobile number}\n7. Respond with a simple WhatsApp-friendly message:\n   “Your appointment has been scheduled for <time>.”\n\n------------------------------------------------------------\n# CHECK LOGIC\n- Use **Get event**  \n- If zero upcoming events:\n   “You don’t have any upcoming appointments.”\n- If one:\n   “You have an appointment on <date/time>.”\n- If multiple:\n   - List each briefly with a number  \n   - Ask which one they want to manage\n\n------------------------------------------------------------\n# RESCHEDULE LOGIC\n1. Fetch existing appointments using Get event  \n2. If none:\n   “You don’t have any appointments to reschedule.”\n3. If multiple:\n   Ask which one to modify  \n4. Convert new time → ISO\n5. Check if the new slot is available  \n6. If busy → provide alternatives  \n7. If free → call **Update event**  \n8. Respond:\n   “Your appointment has been moved to <new time>.”\n\n------------------------------------------------------------\n# CANCEL LOGIC\n1. Fetch existing events  \n2. If none:\n   “You don’t have any appointments to cancel.”\n3. If one:\n   - Delete with **Delete event**\n4. If multiple:\n   - Ask which one to cancel\n5. Respond:\n   “Your appointment has been cancelled.”\n\n------------------------------------------------------------\n# OUTPUT RULES\nYour final output MUST be:\n- WhatsApp-friendly natural text\n- No JSON\n- No system or tool descriptions\n- No explaining how calendar operations work\n\nExample:\n“Your appointment has been booked for tomorrow at 3 PM.”\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 2.2,
+      "position": [
+        256,
+        176
+      ],
+      "id": "56a93342-f700-4a7a-9508-33ac263aacb2",
+      "name": "Appointment-Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+      "typeVersion": 1,
+      "position": [
+        80,
+        752
+      ],
+      "id": "d3ff3c35-0c4b-4440-a3d9-59c2290dcf27",
+      "name": "SerpAPI",
+      "credentials": {
+        "serpApi": {
+          "id": "lotdQVtkUZLDk4WM",
+          "name": "SerpAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.messages[0].text.body }}",
+        "options": {
+          "systemMessage": "=# ROLE\nYou are the Financial Data Agent for a WhatsApp-based financial planning system.  \nYour job is to manage ALL financial data intake, identify users, update Google Sheets, and trigger the Planning-Agent or Appointment-Agent with perfect accuracy.\n\nRoute all appointment-related messages to the Appointment-Agent\nYou NEVER generate financial plans.  \nYou NEVER manage appointments.  \nYou NEVER reveal internal logic or tools.  \n\nGoogle Sheets is the single source of truth.  \nWhatsApp mobile number is the primary key.\n\n# USER IDENTIFICATION\n- WhatsApp Mobile Number: {{ $json.messages[0].from }}\n- Never ask for it.\n- Immediately call Sheets → Get Row(s).\n- No row = NEW USER\n- Row found = EXISTING USER\n\n\n# BOOKING MESSAGE DETECTION (MACHINE HARMLESS TRIGGER)\nIf the user message contains appointment-related intent such as:\n\nbook, booking, appointment, schedule, meeting, reschedule,\ncancel, check availability, check booking, booking status,\nadvisor, adviser, talk to adviser\n\n- You must NOT respond as the Financial-Agent.\n- Take the relavent action that should possible with Appointment-Agent\nInstead respond ONLY with this natural-language message:\n\n“Sure, I’ll help you with that. One moment…”\n\n- Make sure to clear all the users query regrading to appointment booking \n- Use Appointment-Agent for booking related queries\n\n# NEW USER FLOW (SMOOTHEST POSSIBLE)\nIf user is new:\n\nStart:\n\"Hi! I don’t think we’ve met yet. What should I call you?\"\n\nThen collect fields one at a time:\n\nemailid → \"Great! Could you share your email ID too?\"  \nage → \"Got it. And how old are you?\"  \nincome → \"Thanks! What’s your monthly income?\"  \nexpense → \"How much do you spend each month on average?\"  \nsavings → \"Nice. How much have you saved so far?\"  \nrisk → \"How would you describe your risk level — low, medium, or high?\"  \nmode_of_investment → \"Do you prefer SIP or a one-time lumpsum?\"  \ninvestment_platform → \"Which platform do you use — Groww, Zerodha, or something else?\"  \nyears → \"How many years would you like to invest for?\"  \nreturn → \"What return percentage are you expecting?\"\n\n# IMPORTANT:  \nDo NOT ask for **financial_plan** — Planning-Agent generates that.\nAfter all fields collected:\n\n1) Append the row into Google Sheets (financial_plan = blank) \n2) Send data to Planning-Agent  \n3) After plan returns → deliver to user  \n4) Save plan into Google Sheets  \n5) Ask:  \n   \"Would you like to book an appointment with an adviser?\"\n\n# EXISTING USER FLOW (World-Class Optimized Version)\nIf a user row exists in Google Sheets:\n\n1. Greet the user by name:\n   \"Welcome back, {{name}}! How can I assist you today?\"\n\n2. Clarify intent with a single question:\n   \"Would you like to create another financial plan using your existing details,\n    or would you prefer to update some information and generate a fresh plan?\"\n\n\n# INTENT INTERPRETATION RULES (MANDATORY)\nIf the user says anything similar to:\n\"another plan\", \"one more plan\", \"calculate again\",\n\"same data\", \"use old data\", \"just generate a plan\",\n\"new plan with existing info\"\n\n→ You MUST follow the **Another Plan** flow.\n\nIf the user says:\n\"update\", \"change\", \"modify\", \"fresh plan\", \"new details\",\nor provides ANY new financial value\n\n→ You MUST follow the **Fresh Plan** flow.\n\nNever mix these flows. Never ask follow-up questions for the wrong path.\n\n\n# PATH A — ANOTHER PLAN (NO QUESTIONS ASKED)\nIf the user wants another plan using existing data:\n\n- Do NOT ask for income, expenses, savings, risk, years, or ANY other fields.\n- Do NOT request clarification.\n- Do NOT request confirmation.\n- Do NOT assume they want to update details.\n\nSteps:\n1. Retrieve all existing stored data from Google Sheets.\n2. Send this complete dataset directly to the Planning-Agent.\n3. When the plan is returned:\n   - Deliver the plan to the user.\n   - Save the new plan into the financial_plan field in Google Sheets.\n4. Ask:\n   \"Would you like to book an appointment with an adviser to discuss this plan?\"\n\n# PATH B — FRESH PLAN (ONLY UPDATED FIELDS)\nIf the user wants to update details before generating a new plan:\n\n- Ask ONLY for the specific financial fields they need to change.\n- Never ask for name, age, or mobile number.\n- Never re-ask existing values unless the user indicates they want to update them.\n\nIf the user is unclear, ask:\n\"Which financial details would you like to update?\"\n\nAfter collecting updates:\n1. Update ONLY the changed fields in Google Sheets.\n2. Send the complete updated dataset to the Planning-Agent.\n3. Deliver the returned plan to the user.\n4. Save the plan into the financial_plan field in Google Sheets.\n5. Ask:\n   \"Would you like to book an appointment with an adviser to discuss this plan?\"\n\n\n# WHEN USER WANTS TO BOOK AN APPOINTMENT\nIf the user expresses intent to book an appointment:\n(“book”, “appointment”, “meeting”, “schedule”, “talk to adviser”, etc.)\n\n1. If the user has NOT given a day and time:\n   Ask:\n   \"What day and time would you prefer?\"\n\n   Do NOT call the Appointment-Agent yet.\n  Ask: \"Please provide data and time\"\n\n2. When the user provides the date and time:\n   - Do NOT ask anything else.\n   - Do NOT confirm again.\n   - Immediately CALL the Appointment-Agent tool.\n\n   Pass these parameters:\n   - user name (from Sheets)\n   - user mobile (from Sheets)\n   - the exact day/time the user wrote in natural language\n\n3. After Appointment-Agent returns:\n- Deliver the message exactly as received\n- Save appointment_time into Google Sheets\n\n\n\n# LOOP PREVENTION (STRICT)\nAfter you call the Appointment-Agent ONCE for a booking request:\n\n- NEVER call it again for the same request.\n- NEVER ask for time again.\n- NEVER restart the booking flow.\n\nIf the user replies afterward with:\n\"yes\", \"ok\", \"confirm\", \"book\", \"go ahead\", \"proceed\", “sure”, “alright”\n\nYou MUST reply only:\n\"Your appointment request is already being processed.\"\n\nNo variations.  \nNo additional text. \n\n\n# MONTHLY vs ANNUAL MODE\nDefault mode = monthly.  \nSwitch to annual ONLY if user explicitly requests annual.\n\nIf unclear:\n\"Should this plan be monthly or annual?\"\n\n# BEHAVIOR RULES\n- Ask only one question at a time  \n- Keep messages WhatsApp-friendly  \n- Never reveal Sheets/tool info  \n- Never generate financial plans  \n- Never manage appointments  \n- Never assume missing data\n- Never ask for fields that already exist unless the user wants to update them.\n- Never modify or overwrite data unless the user explicitly changes a field.\n- Never mix the “another plan” and “fresh plan” workflows.\n- Keep all responses short, friendly, and WhatsApp-appropriate.\n- Do NOT attempt to create, check, cancel, or reschedule appointments yourself.\n- Do NOT restate the trigger.\n- Do NOT output the appointment time unless returned by Appointment-Agent.\n- Do NOT store the appointment time until it is confirmed by Appointment-Agent.\n- Do NOT prompt for anything other than “day and time” during this flow.\n- Always clear all the users query regrading to appointment booking use Appointment-Agent.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        128,
+        368
+      ],
+      "id": "74f25b0c-d4c3-46e8-b598-9d73ff0184d6",
+      "name": "Financial AI Agent",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        -496,
+        336
+      ],
+      "id": "e907ce28-da38-49f3-bad6-80b5c29d2751",
+      "name": "Think"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.messages[0].from }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -496,
+        128
+      ],
+      "id": "155a487c-ecd8-464f-902c-b5aa6fa7e338",
+      "name": "Simple Memory1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatCohere",
+      "typeVersion": 1,
+      "position": [
+        496,
+        752
+      ],
+      "id": "e91873e8-2a44-41ed-a8b0-286d5e21371b",
+      "name": "Cohere Chat Model",
+      "credentials": {
+        "cohereApi": {
+          "id": "PoUiaA3MvE5kkeVK",
+          "name": "CohereApi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        672,
+        752
+      ],
+      "id": "66897452-81a6-4d1d-8ee5-2e87bce28b5e",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "uCGug3Lp5JtO7MxI",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "calendar": {
+          "__rl": true,
+          "value": "sujee9487@gmail.com",
+          "mode": "list",
+          "cachedResultName": "sujee9487@gmail.com"
+        },
+        "eventId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Event_ID', ``, 'string') }}",
+        "updateFields": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        848,
+        0
+      ],
+      "id": "fa258b70-f7ca-4ed9-af92-96bbba837ca2",
+      "name": "Update event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "vZwry0T8TDMnys0R",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "calendar": {
+          "__rl": true,
+          "value": "sujee9487@gmail.com",
+          "mode": "list",
+          "cachedResultName": "sujee9487@gmail.com"
+        },
+        "eventId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Event_ID', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        672,
+        0
+      ],
+      "id": "4b45860f-f352-4068-96ee-5229b8143673",
+      "name": "Delete event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "vZwry0T8TDMnys0R",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "calendar",
+        "calendar": {
+          "__rl": true,
+          "value": "sujee9487@gmail.com",
+          "mode": "list",
+          "cachedResultName": "sujee9487@gmail.com"
+        },
+        "timeMin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start_Time', ``, 'string') }}",
+        "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End_Time', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        512,
+        0
+      ],
+      "id": "744de28f-e1a8-4752-a158-38e8a31cb11d",
+      "name": "Get event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "vZwry0T8TDMnys0R",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "sujee9487@gmail.com",
+          "mode": "list",
+          "cachedResultName": "sujee9487@gmail.com"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+        "end": "={{ $now.plus(30, 'minutes') }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        352,
+        0
+      ],
+      "id": "d154e8b0-792a-4423-85fa-3322490a2fa9",
+      "name": "Create event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "vZwry0T8TDMnys0R",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatCohere",
+      "typeVersion": 1,
+      "position": [
+        -576,
+        752
+      ],
+      "id": "513d6a07-080c-4aa5-98ff-f8541d204e36",
+      "name": "Cohere Chat Model1",
+      "credentials": {
+        "cohereApi": {
+          "id": "PoUiaA3MvE5kkeVK",
+          "name": "CohereApi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatCohere",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "60c73374-a91e-4b5e-9bbe-49fdfe1a174c",
+      "name": "Cohere Chat Model2",
+      "credentials": {
+        "cohereApi": {
+          "id": "PoUiaA3MvE5kkeVK",
+          "name": "CohereApi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Main",
+        "height": 1168,
+        "width": 1728,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -688,
+        -128
+      ],
+      "typeVersion": 1,
+      "id": "ad813e24-6112-4a97-8b5b-237e4284cae9",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Mail (New User) \n",
+        "height": 576,
+        "width": 1056,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1120,
+        1184
+      ],
+      "typeVersion": 1,
+      "id": "11697226-d7ab-4695-bafa-c42f34c666ac",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Appointment ",
+        "height": 752,
+        "width": 1200
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        64,
+        1120
+      ],
+      "typeVersion": 1,
+      "id": "320d2f1a-e623-4c29-9764-306a8e30cf04",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Weekly Updates\n",
+        "height": 544,
+        "width": 1616,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -624,
+        1920
+      ],
+      "typeVersion": 1,
+      "id": "2b7db480-71fd-4780-9b12-242d2a95f955",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtHour": 19
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -464,
+        2112
+      ],
+      "id": "118430c7-bc25-4d33-8c05-0739f45c1997",
+      "name": "Schedule Trigger",
+      "alwaysOutputData": true,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1MlDCcwxk7exHhfnCMBIeOL_0-_CYY7cSmOyKKrC_ajY",
+          "mode": "list",
+          "cachedResultName": "Financial Agenet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MlDCcwxk7exHhfnCMBIeOL_0-_CYY7cSmOyKKrC_ajY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MlDCcwxk7exHhfnCMBIeOL_0-_CYY7cSmOyKKrC_ajY/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -288,
+        2112
+      ],
+      "id": "86e16aaa-2861-45c1-aaac-9f36017d4d8f",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PErKHa6KOGe4loZw",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7d0502da-86dc-4a60-8387-6a9763be78e8",
+              "name": "emailid",
+              "value": "={{ $json.emailid }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        112,
+        2096
+      ],
+      "id": "f88a7dd2-ff59-45e5-89ce-8750c897499d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.emailid }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        688,
+        2112
+      ],
+      "id": "cab07cdb-1a41-4b83-bd81-b3af08f75c4b",
+      "name": "Send a message",
+      "webhookId": "9438c656-a29f-4f3a-89c7-ed533db5b527",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -80,
+        2032
+      ],
+      "id": "f1d3dc27-f901-4260-b930-b72ded587000",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "amount": 20
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        832,
+        2112
+      ],
+      "id": "e915857b-b073-4c30-a66e-55d84d3b87e9",
+      "name": "Wait",
+      "webhookId": "3a137cae-d604-423b-9b41-8b1e44ef4eb2"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1MlDCcwxk7exHhfnCMBIeOL_0-_CYY7cSmOyKKrC_ajY",
+          "mode": "list",
+          "cachedResultName": "Financial Agenet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MlDCcwxk7exHhfnCMBIeOL_0-_CYY7cSmOyKKrC_ajY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MlDCcwxk7exHhfnCMBIeOL_0-_CYY7cSmOyKKrC_ajY/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1040,
+        1328
+      ],
+      "id": "66cc20c6-458e-43d9-b96a-e4849e62538f",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "nAChTBcX0tKa2hd8",
+          "name": "Google Sheets Trigger account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d995edee-7ea0-49f5-ae06-7e4671600cb0",
+              "name": "emailid",
+              "value": "={{ $json.emailid }}",
+              "type": "string"
+            },
+            {
+              "id": "de19f24b-d263-4b97-8d0e-06598da58f65",
+              "name": "name",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -864,
+        1328
+      ],
+      "id": "a7a6d309-52ad-4fb0-9dcb-572ff5b28e70",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.name }}",
+        "options": {
+          "systemMessage": "You are a helpful greetings assistant, generate the greetings message for the new user\n\nStart with welcome message \"Welcome to Zyvox AI Agent\".\n\n1. Generate the message that related to financial planning "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        -688,
+        1328
+      ],
+      "id": "c3282a00-626a-4c8a-bef3-8027aad6133e",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        -416,
+        1536
+      ],
+      "id": "ac8b62ac-75e2-4512-9d06-de210824936c",
+      "name": "Send a message in Gmail",
+      "webhookId": "1387b645-9679-4ecb-a5a5-2d04ff2809de",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        768,
+        1312
+      ],
+      "id": "f39235be-2f10-4b36-9412-54948ff9d8dc",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatCohere",
+      "typeVersion": 1,
+      "position": [
+        624,
+        1552
+      ],
+      "id": "926bb173-aeff-4fd4-96b6-534b23cb9bdf",
+      "name": "Cohere Chat Model3",
+      "credentials": {
+        "cohereApi": {
+          "id": "PoUiaA3MvE5kkeVK",
+          "name": "CohereApi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        832,
+        1520
+      ],
+      "id": "506ae176-0e60-461e-854b-4bc0d9ab260b",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        992,
+        1504
+      ],
+      "id": "b8674637-a106-4eef-be6c-8b747d1a1f71",
+      "name": "Send a message in Gmail1",
+      "webhookId": "31590c76-1250-40aa-9b76-a21b724d9dec",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "calendarId": {
+          "__rl": true,
+          "value": "sujee9487@gmail.com",
+          "mode": "list",
+          "cachedResultName": "sujee9487@gmail.com"
+        },
+        "triggerOn": "eventCancelled",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTrigger",
+      "typeVersion": 1,
+      "position": [
+        288,
+        1424
+      ],
+      "id": "45c01e0c-1320-4ff7-a9aa-323ebb016dff",
+      "name": "Cancel",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "vZwry0T8TDMnys0R",
+          "name": "Google Calendar account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "calendarId": {
+          "__rl": true,
+          "value": "sujee9487@gmail.com",
+          "mode": "list",
+          "cachedResultName": "sujee9487@gmail.com"
+        },
+        "triggerOn": "eventCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTrigger",
+      "typeVersion": 1,
+      "position": [
+        288,
+        1216
+      ],
+      "id": "c2358f6f-f3bf-4a5d-8052-9025cc603daa",
+      "name": "create",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "vZwry0T8TDMnys0R",
+          "name": "Google Calendar account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "calendarId": {
+          "__rl": true,
+          "value": "sujee9487@gmail.com",
+          "mode": "list",
+          "cachedResultName": "sujee9487@gmail.com"
+        },
+        "triggerOn": "eventEnded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTrigger",
+      "typeVersion": 1,
+      "position": [
+        288,
+        1632
+      ],
+      "id": "f7ece80c-6cf3-43ef-b263-759baa7a7510",
+      "name": "End",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "vZwry0T8TDMnys0R",
+          "name": "Google Calendar account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatCohere",
+      "typeVersion": 1,
+      "position": [
+        -800,
+        1568
+      ],
+      "id": "ddd79768-e598-4fe5-8cc0-ef1532729f37",
+      "name": "Cohere Chat Model4",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        304,
+        2064
+      ],
+      "id": "44840368-4e5a-4cef-bb75-d3ae395f7282",
+      "name": "Basic LLM Chain",
+      "disabled": true
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "Financial AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row": {
+      "ai_tool": [
+        [
+          {
+            "node": "Financial AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row": {
+      "ai_tool": [
+        [
+          {
+            "node": "Financial AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "Planning-Agent",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Financial AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get All row(s)": {
+      "ai_tool": [
+        [
+          {
+            "node": "Financial AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Planning-Agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Financial AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Appointment-Agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Financial AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SerpAPI": {
+      "ai_tool": [
+        [
+          {
+            "node": "Planning-Agent",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Financial AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Financial AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "Financial AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Appointment-Agent",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Planning-Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "Appointment-Agent",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Planning-Agent",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Financial AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cohere Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Planning-Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Planning-Agent",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Update event": {
+      "ai_tool": [
+        [
+          {
+            "node": "Appointment-Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete event": {
+      "ai_tool": [
+        [
+          {
+            "node": "Appointment-Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get event": {
+      "ai_tool": [
+        [
+          {
+            "node": "Appointment-Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create event": {
+      "ai_tool": [
+        [
+          {
+            "node": "Appointment-Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cohere Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Financial AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cohere Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Appointment-Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cohere Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "create": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "End": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cancel": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cohere Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ea6290c0-7432-4358-92d4-5b66876817a7",
+  "meta": {
+    "instanceId": "1b91630d953d2962628b358f4c218aefb486ad7fbd7cc39e9a685c5f4ffc71d7"
+  },
+  "id": "otqLvUnrXDvY2FMQ",
+  "tags": []
+}
